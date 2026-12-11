@@ -16,7 +16,10 @@ function respond(body: unknown, status: number, origin: string) {
   });
   if (allowedOrigins.has(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
-    headers.set("Access-Control-Allow-Headers", "authorization, apikey, x-client-info, content-type");
+    headers.set(
+      "Access-Control-Allow-Headers",
+      "authorization, apikey, x-client-info, content-type",
+    );
     headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
   }
   return new Response(JSON.stringify(body), { status, headers });
@@ -44,32 +47,41 @@ async function hmacHex(secret: string, message: string) {
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin") ?? "";
   if (!allowedOrigins.has(origin)) return respond({ error: "not_allowed" }, 403, origin);
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
-    "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Max-Age": "86400",
-    Vary: "Origin",
-  } });
+  if (request.method === "OPTIONS")
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": origin,
+        "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Max-Age": "86400",
+        Vary: "Origin",
+      },
+    });
   if (request.method !== "POST") return respond({ error: "method_not_allowed" }, 405, origin);
 
   const rawBody = await request.text();
-  if (new TextEncoder().encode(rawBody).byteLength > 8192) return respond({ error: "invalid_request" }, 413, origin);
+  if (new TextEncoder().encode(rawBody).byteLength > 8192)
+    return respond({ error: "invalid_request" }, 413, origin);
   let body: Record<string, unknown> | null;
   try {
     body = JSON.parse(rawBody) as Record<string, unknown>;
   } catch {
     body = null;
   }
-  if (!body || typeof body !== "object" || Array.isArray(body)) return respond({ error: "invalid_request" }, 400, origin);
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return respond({ error: "invalid_request" }, 400, origin);
 
   // A filled honeypot is indistinguishable from success and never reaches storage.
-  if (typeof body.company === "string" && body.company.trim()) return respond(genericSuccess, 200, origin);
+  if (typeof body.company === "string" && body.company.trim())
+    return respond(genericSuccess, 200, origin);
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  if (body.gameSlug !== undefined && body.gameSlug !== "kaalvan") return respond({ error: "invalid_request" }, 400, origin);
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)) return respond({ error: "invalid_email" }, 400, origin);
+  if (body.gameSlug !== undefined && body.gameSlug !== "kaalvan")
+    return respond({ error: "invalid_request" }, 400, origin);
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email))
+    return respond({ error: "invalid_email" }, 400, origin);
   if (name.length > 100) return respond({ error: "invalid_request" }, 400, origin);
 
   const projectUrl = Deno.env.get("SUPABASE_URL");

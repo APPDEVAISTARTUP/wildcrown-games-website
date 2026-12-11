@@ -15,9 +15,9 @@ You do not need to create an inbox for the sender address solely to send message
 
 Configure these as server-side variables in the Vercel project `wildcrown-games-website`:
 
-| Variable | Value |
-| --- | --- |
-| `RESEND_API_KEY` | The Resend sending-only API key |
+| Variable            | Value                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`    | The Resend sending-only API key                                                               |
 | `RESEND_FROM_EMAIL` | A sender on the verified domain, for example `Wildcrown Games <contact@mail.wildcrown.games>` |
 
 Add them to Preview and Production environments (and Development if desired). For local development, put them in the ignored `.env.local` file. The API key must never use a `VITE_` prefix, appear in client code, or be committed to Git. `.env.example` contains placeholders only.

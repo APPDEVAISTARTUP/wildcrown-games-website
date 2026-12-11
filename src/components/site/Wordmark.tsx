@@ -6,7 +6,9 @@ export function Wordmark({
   emblemClassName?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 font-display text-lg font-extrabold uppercase tracking-[0.18em] ${className}`}>
+    <span
+      className={`inline-flex items-center gap-2.5 font-display text-lg font-extrabold uppercase tracking-[0.18em] ${className}`}
+    >
       <img
         src="/wildcrown-logo.png"
         alt=""

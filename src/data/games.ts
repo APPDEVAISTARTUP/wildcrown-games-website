@@ -53,11 +53,31 @@ export const games: Game[] = [
     teaserUrl: "https://youtu.be/9wL7YmDBcQ0?si=A8RBPbfVSvDkaEwb",
     teaserNote: "Official teaser — November 10, 2026",
     gallery: [
-      { src: pillarScreenshot, alt: "In-game screenshot: carved stone pillars inside a misty temple hall", placeholder: false },
-      { src: hallScreenshot, alt: "In-game screenshot: a dim carved temple hall filled with fog", placeholder: false },
-      { src: stambhaScreenshot, alt: "In-game screenshot: an ornate stone stambha in a shadowed courtyard", placeholder: false },
-      { src: ringsScreenshot, alt: "In-game screenshot: three glowing symbol rings mounted on a stone wall", placeholder: false },
-      { src: echoScreenshot, alt: "In-game screenshot: a narrow path through dense forest at night", placeholder: false },
+      {
+        src: pillarScreenshot,
+        alt: "In-game screenshot: carved stone pillars inside a misty temple hall",
+        placeholder: false,
+      },
+      {
+        src: hallScreenshot,
+        alt: "In-game screenshot: a dim carved temple hall filled with fog",
+        placeholder: false,
+      },
+      {
+        src: stambhaScreenshot,
+        alt: "In-game screenshot: an ornate stone stambha in a shadowed courtyard",
+        placeholder: false,
+      },
+      {
+        src: ringsScreenshot,
+        alt: "In-game screenshot: three glowing symbol rings mounted on a stone wall",
+        placeholder: false,
+      },
+      {
+        src: echoScreenshot,
+        alt: "In-game screenshot: a narrow path through dense forest at night",
+        placeholder: false,
+      },
     ],
   },
   {
@@ -70,7 +90,8 @@ export const games: Game[] = [
     summary:
       "A story-driven zombie survival experience where love, loss, betrayal and survival collide. Follow a father's fight through a world devastated by an outbreak, where protecting his daughter becomes a journey of sacrifice and revenge.",
     cover: twoPoster,
-    coverAlt: "TWO key art: a lone survivor faces a ruined, rain-soaked city at night under the tagline Every day. One step closer.",
+    coverAlt:
+      "TWO key art: a lone survivor faces a ruined, rain-soaked city at night under the tagline Every day. One step closer.",
     coverLabel: "Key art · Not gameplay footage",
     websiteUrl: "https://www.playtwo.in/",
     gallery: [],
