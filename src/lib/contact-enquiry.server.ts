@@ -7,8 +7,7 @@ const rateLimitWindowMs = 10 * 60 * 1000;
 const submissionsByIp = new Map<string, { count: number; resetAt: number }>();
 
 export type ContactEnquiryResult =
-  | { status: "accepted" }
-  | { status: "unconfigured" | "rate-limited" | "failed" };
+  { status: "accepted" } | { status: "unconfigured" | "rate-limited" | "failed" };
 
 function isRateLimited(ip: string) {
   const now = Date.now();

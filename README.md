@@ -3,6 +3,7 @@
 Build a complete, polished, premium AAA-cinematic website for WILDCROWN GAMES, an independent game development studio. This is a public-facing studio website, not a SaaS dashboard.
 
 BRAND & ART DIRECTION
+
 - Studio name: WILDCROWN GAMES
 - Positioning: Independent game development studio creating immersive worlds and memorable experiences.
 - Visual direction: premium dark cinematic, immersive, restrained, editorial, high-end game-studio presentation.
@@ -13,6 +14,7 @@ BRAND & ART DIRECTION
 - Make it visually exceptional on desktop and mobile, with accessible contrast, reduced-motion support, responsive navigation and performant media.
 
 CORE CONTENT / TRUTHFULNESS
+
 - Flagship featured title: KAALVAN.
 - KAALVAN is an upcoming first-person horror game developed in Unreal Engine 5, inspired by Indian folklore, ancient mysteries, occult themes and supernatural horror. Core gameplay direction: exploration, puzzles and survival. The central threat is an unknown entity.
 - Development is around 80–90% complete; polishing is still underway. Do not claim released, available now, launch date confirmed, Steam wishlist live, multiplayer, specific story characters, platforms, price, awards, or other unverified features.
@@ -21,6 +23,7 @@ CORE CONTENT / TRUTHFULNESS
 - Studio location, founder bio, contact email, social handles, domain and other game titles are unknown. Do not invent them. Use editable placeholders such as [Studio email], [Instagram URL], [YouTube URL] and hide empty social links on the live UI.
 
 SITE STRUCTURE
+
 1. HOME (/)
    - Full-screen cinematic hero with studio wordmark, concise headline such as “WE CREATE WORLDS. YOU LIVE THE STORIES.”, short studio intro and clear CTA “EXPLORE OUR GAMES”.
    - Featured KAALVAN showcase with strong visual panel, game genre, Unreal Engine 5 label, short factual description and CTA to game page.
@@ -48,6 +51,7 @@ SITE STRUCTURE
    - Do not expose personal private details.
 
 FUNCTIONAL & TECHNICAL REQUIREMENTS
+
 - Use Lovable's default stack (React + TypeScript + Tailwind + shadcn/ui as appropriate).
 - Build reusable components, clean route structure, maintainable data-driven game cards and consistent design tokens.
 - Functional responsive nav, mobile menu, internal links, CTA buttons, gallery interactions and accessible keyboard focus.

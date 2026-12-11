@@ -8,9 +8,7 @@ export const submitContactEnquiry = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const forwardedFor = getRequestHeader("x-forwarded-for");
     const ipAddress =
-      forwardedFor?.split(",")[0]?.trim() ||
-      getRequestHeader("x-real-ip")?.trim() ||
-      "unknown";
+      forwardedFor?.split(",")[0]?.trim() || getRequestHeader("x-real-ip")?.trim() || "unknown";
 
     return sendContactEnquiry(data, ipAddress);
   });

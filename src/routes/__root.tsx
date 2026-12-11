@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -84,7 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Wildcrown Games — Independent Game Studio" },
-      { name: "description", content: "Wildcrown Games is an independent studio creating immersive worlds and memorable experiences." },
+      {
+        name: "description",
+        content:
+          "Wildcrown Games is an independent studio creating immersive worlds and memorable experiences.",
+      },
       { property: "og:site_name", content: "Wildcrown Games" },
       { property: "og:title", content: "Wildcrown Games" },
       { property: "og:description", content: "Independent game studio creating immersive worlds." },
@@ -99,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
@@ -118,6 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body className="grain">
         {children}
         <Scripts />
+        <Analytics />
       </body>
     </html>
   );
