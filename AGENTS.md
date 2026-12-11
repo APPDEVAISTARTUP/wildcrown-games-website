@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Site content placeholders (email, socials, teaser URL, games) live in src/data/*.ts so editors change data, not components.
-- Mount Vercel Web Analytics once in the shared root layout so page views are tracked across all routes.
+- Mount Vercel Web Analytics and the supplied Google Tag Manager tag once in the shared root layout to avoid duplicate tracking across routes.
