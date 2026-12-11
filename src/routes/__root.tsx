@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -134,6 +135,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <Analytics />
     </QueryClientProvider>
   );
 }
